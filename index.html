@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>paixão JF cosméticos e variedades - Links</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="">
+  <main class="wrapper">
+    <section class="card" aria-label="Links principais da paixão JF cosméticos e variedades">
+      <header class="topo">
+        <div class="logo">
+          <img src="./assets/logo.jpg" alt="Logo paixão JF cosméticos e variedades" />
+        </div>
+
+        <div class="info-empresa">
+          <div class="nome-empresa">paixão JF cosméticos e variedades</div>
+          <p class="tagline">O prazer começa no espelho</p>
+
+          <div class="status status-aberto" id="status-funcionamento">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="status-texto" id="status-texto">Estamos atendendo</span>
+          </div>
+          <p class="hora" id="status-horario">Segunda a sábado: 08h às 12h e 14h às 19h | Domingo: 08h às 12h</p>
+        </div>
+      </header>
+
+      <div class="links" aria-label="Ações rápidas">
+        <!-- BOTÃO: CARDÁPIO DIGITAL (opcional) -->
+
+        <!-- BOTÃO: WHATSAPP (opcional) -->
+        <a class="btn-link" href="https://wa.me/5587981798251" target="_blank" rel="noopener noreferrer">
+          <div class="btn-left">
+            <span class="btn-icon" aria-hidden="true">💬</span>
+            <div>
+              <div class="btn-text-principal">Falar no WhatsApp</div>
+              <div class="btn-text-secundario">Atendimento rápido</div>
+            </div>
+          </div>
+          <div class="btn-right">
+            <span></span>
+            <span class="seta" aria-hidden="true">↗</span>
+          </div>
+        </a>
+
+        <!-- BOTÃO: LOCALIZAÇÃO / MAPA (opcional) -->
+        <a class="btn-link" href="https://maps.app.goo.gl/ifD5zjmfCKpNzwdu9" target="_blank" rel="noopener noreferrer">
+          <div class="btn-left">
+            <span class="btn-icon" aria-hidden="true">📍</span>
+            <div>
+              <div class="btn-text-principal">Como chegar</div>
+              <div class="btn-text-secundario">Veja a localização no mapa</div>
+            </div>
+          </div>
+          <div class="btn-right">
+            <span>abrir mapa</span>
+            <span class="seta" aria-hidden="true">↗</span>
+          </div>
+        </a>
+
+        <!-- BOTÕES ADICIONAIS (loop) -->
+      </div>
+
+      <footer class="rodape">
+        <span>© 2026 Agencia Space. Todos os direitos reservados.</span>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    // Converte string "HH:MM" para número de horas (ex.: "18:30" -> 18.5)
+    function parseHoraParaNumero(horaStr) {
+      if (!horaStr || typeof horaStr !== 'string') return 0;
+      const partes = horaStr.split(":");
+      const h = parseInt(partes[0], 10) || 0;
+      const m = parseInt(partes[1], 10) || 0;
+      return h + m / 60;
+    }
+
+    // Segunda(1) a Sábado(6) têm dois turnos: 08-12 e 14-19
+    // Domingo(0) tem um turno: 08-12
+    // getDay(): 0=Dom,1=Seg,2=Ter,3=Qua,4=Qui,5=Sex,6=Sáb
+
+    const TEXTO_HORARIO_GERAL = "Segunda a sábado: 08h às 12h e 14h às 19h | Domingo: 08h às 12h";
+
+    const TURNOS = {
+      1: [ // Segunda
+        { inicio: parseHoraParaNumero("08:00"), fim: parseHoraParaNumero("12:00") },
+        { inicio: parseHoraParaNumero("14:00"), fim: parseHoraParaNumero("19:00") },
+      ],
+      2: [ // Terça
+        { inicio: parseHoraParaNumero("08:00"), fim: parseHoraParaNumero("12:00") },
+        { inicio: parseHoraParaNumero("14:00"), fim: parseHoraParaNumero("19:00") },
+      ],
+      3: [ // Quarta
+        { inicio: parseHoraParaNumero("08:00"), fim: parseHoraParaNumero("12:00") },
+        { inicio: parseHoraParaNumero("14:00"), fim: parseHoraParaNumero("19:00") },
+      ],
+      4: [ // Quinta
+        { inicio: parseHoraParaNumero("08:00"), fim: parseHoraParaNumero("12:00") },
+        { inicio: parseHoraParaNumero("14:00"), fim: parseHoraParaNumero("19:00") },
+      ],
+      5: [ // Sexta
+        { inicio: parseHoraParaNumero("08:00"), fim: parseHoraParaNumero("12:00") },
+        { inicio: parseHoraParaNumero("14:00"), fim: parseHoraParaNumero("19:00") },
+      ],
+      6: [ // Sábado
+        { inicio: parseHoraParaNumero("08:00"), fim: parseHoraParaNumero("12:00") },
+        { inicio: parseHoraParaNumero("14:00"), fim: parseHoraParaNumero("19:00") },
+      ],
+      0: [ // Domingo
+        { inicio: parseHoraParaNumero("08:00"), fim: parseHoraParaNumero("12:00") },
+      ],
+    };
+
+    const TEXTO_ABERTO = "Estamos atendendo";
+    const TEXTO_FECHADO = "Fechado no momento";
+
+    function estaNoTurno(turnos, horaAtual) {
+      if (!Array.isArray(turnos)) return false;
+      return turnos.some(function (t) {
+        return horaAtual >= t.inicio && horaAtual < t.fim;
+      });
+    }
+
+    function atualizarStatusFuncionamento() {
+      var agora = new Date();
+      var diaSemana = agora.getDay(); // 0=Dom,1=Seg,...,6=Sáb
+      var horaAtual = agora.getHours() + agora.getMinutes() / 60;
+
+      var statusEl = document.getElementById("status-funcionamento");
+      var statusTextoEl = document.getElementById("status-texto");
+      var statusHorarioEl = document.getElementById("status-horario");
+
+      if (!statusEl || !statusTextoEl || !statusHorarioEl) return;
+
+      var turnosHoje = TURNOS[diaSemana];
+      var abertoAgora = estaNoTurno(turnosHoje, horaAtual);
+
+      statusEl.classList.remove("status-aberto", "status-fechado");
+      statusEl.classList.add(abertoAgora ? "status-aberto" : "status-fechado");
+
+      statusTextoEl.textContent = abertoAgora ? TEXTO_ABERTO : TEXTO_FECHADO;
+      statusHorarioEl.textContent = TEXTO_HORARIO_GERAL;
+    }
+
+    atualizarStatusFuncionamento();
+    setInterval(atualizarStatusFuncionamento, 60 * 1000);
+  </script>
+</body>
+</html>
